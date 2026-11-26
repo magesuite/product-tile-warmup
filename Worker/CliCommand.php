@@ -1,13 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 namespace MageSuite\ProductTileWarmup\Worker;
 
 class CliCommand extends \Symfony\Component\Console\Command\Command
 {
-    protected static $defaultName = 'warmup:worker';
+    protected const COMMAND_NAME = 'warmup:worker';
 
     protected function configure(): void
     {
+        $this->setName(self::COMMAND_NAME);
+
         $this->addOption(
             'configuration_file',
             'c',
